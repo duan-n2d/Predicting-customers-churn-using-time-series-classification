@@ -9,6 +9,8 @@
 ¹University of Economics and Law, Ho Chi Minh City, Vietnam  
 ²Vietnam National University, Ho Chi Minh City, Vietnam
 
+> **Scope of this repository.** This is a summary of the research paper (method, data and reported results). The training code and the KKBOX data are **not included**, so the numbers below are the results reported in the paper and cannot be reproduced from this repository alone. The dataset is public: see *Data Source*.
+
 ---
 
 ## Abstract:
@@ -91,7 +93,7 @@ Two time series classification models were proposed:
 ---
 
 ## Results:
-- **MINIROCKET** demonstrated the highest performance with an F1 score of 0.79, significantly outperforming static models.
+- **MINIROCKET** demonstrated the highest performance with an F1 score of 0.79, outperforming the static baselines (F1 0.79 vs 0.72-0.73 for the tree-based models; no statistical significance test is reported).
 - **LSTM-SLP** also showed superior results compared to traditional methods, with a 0.76 F1 score.
 - Both time series models highlighted the importance of capturing dynamic changes in customer behavior for accurate churn prediction.
 
