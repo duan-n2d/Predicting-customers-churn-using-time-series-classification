@@ -1,0 +1,3 @@
+customer_id,split,feature_start,feature_end_exclusive,prediction_at,label_end_exclusive,label_available_at
+synthetic-a,train,2026-01-01,2026-01-15,2026-01-15,2026-01-22,2026-01-23
+synthetic-a,test,2026-01-08,2026-02-01,2026-02-01,2026-02-08,2026-02-09

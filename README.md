@@ -104,5 +104,23 @@ This research confirms that time series classification methods like MINIROCKET a
 
 ---
 
+## Optional temporal evaluation audit
+
+The original training code and sample-generation process are not included here. This **independent, synthetic-data QA tool** does not reproduce the paper's models or validate its reported metrics. It checks a proposed train/test sample manifest for common temporal leakage before an eventual reproduction.
+
+Each row represents one customer prediction. Use this exact CSV header:
+
+`customer_id,split,feature_start,feature_end_exclusive,prediction_at,label_end_exclusive,label_available_at`
+
+All dates are ISO calendar dates in a single agreed timezone. Feature and label intervals are end-exclusive. The label must have completed its observation window before it is available, and every training label must be available strictly before the earliest test prediction. Both train and test labels must be available strictly before the chosen evaluation date (same-date timestamps are ambiguous at daily granularity). Repeated customer IDs across different prediction dates are allowed; duplicate customer/prediction pairs are rejected, including within a split. Use pseudonymous IDs; the audit emits only counts, dates and error line numbers.
+
+```sh
+python -B temporal_audit.py examples/synthetic_temporal_manifest.csv --evaluation-as-of 2026-02-10
+python -B -m unittest -v
+```
+
+Exit status: 0 valid, 1 audit violations, 2 unreadable input or invalid arguments. The included data is fabricated and has no relationship to the reported KKBOX results. A passing audit does not verify customer-level feature availability, label construction, preprocessing fit scope, or model performance; those require original data and code. For example, fit imputation/scaling/outlier thresholds on the training fold only. Do not infer label availability solely from the observation window end.
+
+
 ## License:
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
